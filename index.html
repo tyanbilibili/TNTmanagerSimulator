@@ -1672,8 +1672,6 @@ body.executing .rail.right .panel{
 <!-- ══════════ 首页 ══════════ -->
 <div id="home">
   <div class="home-inner">
-    <div class="home-eyebrow fade-up" style="animation-delay:.05s">时代少年团 · 经纪人模拟器</div>
-
     <div class="htitle-wrap">
       <h1 class="htitle">时代少年团</h1>
       <div class="hsub fade-up" style="animation-delay:.18s">经 纪 人 养 成 模 拟 器</div>
@@ -6463,7 +6461,7 @@ function bindShell(){
 const TUT_STEPS = [
   { icon:'🎮', title:'欢迎来到时代少年团经纪人模拟器！', body:
     `你是 7 位少年的经纪人。每天把<b>档期</b>排满、让成员成长，<b>30 天</b>结束时按 实力/名气/状态/粉丝/财富 五项评分，<b>60 分及格</b>。<br>本教程会一步一步带你完成第一次运营，跟着做就行～`,
-    targets:['.home-eyebrow','#modeGrid'], shade:0.4 },
+    targets:['#modeGrid'], shade:0.4 },
   { icon:'🚀', title:'第一步：选择模式', body:
     `在首页下方选难度（新手建议「标准模式」），然后点击<b>「标准模式」卡片</b>上的「开始运营 →」按钮，进入游戏界面。<br>（点一下卡片试试，会自动进入下一步）`,
     targets:['.mode-card.featured','#idolStrip'], shade:0.6, probe:'startGame' },
