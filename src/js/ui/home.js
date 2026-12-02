@@ -15,14 +15,18 @@ import { addLog } from './fx.js';
 import { closeSkinShop, openSkinShop } from './skin.js';
 import { closeTutorial, showTutorial, tutProbe } from './tutorial.js';
 
-/* 竹林幽语首页舞台的开/关。
-   它是 position:fixed 的整屏插画，若游戏内不关掉会穿透面板，
-   在数据区留下一片灰色斑块（实拍踩过）。 */
+/* 超级皮肤首页舞台的开/关。
+   它们是 position:fixed 的整屏插画，若游戏内不关掉会穿透面板，
+   在数据区留下一片灰色斑块（实拍踩过）。
+   v1.7.0：竹林用 .zh-on、晴空用 .hero-on，两个都用同一个开关函数收拢。 */
+const HERO_STAGES = [['zlinHero', 'zh-on'], ['skyHero', 'hero-on']];
 function toggleZlinStage(on){
-  const el = document.getElementById('zlinHero');
-  if(!el) return;
-  if(on) el.classList.add('zh-on');
-  else el.classList.remove('zh-on');
+  for(const [id, cls] of HERO_STAGES){
+    const el = document.getElementById(id);
+    if(!el) continue;
+    if(on) el.classList.add(cls);
+    else el.classList.remove(cls);
+  }
 }
 
 /* 回到主页：放弃本局并刷新 */
@@ -70,18 +74,18 @@ export function renderHome(){
 
   /* v1.2.2：视觉沿用 v1.2.3，模式组合与初始资金一律照抄 v1.2.1 */
   const modes = [
-    {ico:'🎬', name:'标准模式', featured:true,
+    {ico:'🎬', name:'标准模式', brief:'团体运营 · 30 天 · 7 档', featured:true,
      desc:'团体运营 · <b>30 天</b> · 初始资金 <b>8 万</b> · 每天 <b>7 个档期</b>',
      meta:['7 名成员','完整养成体验','排满后出预估'],
      quick:null, go:'开始运营', act:()=>startGame(30, 80000, '标准', seedArg())},
-    {ico:'⚡', name:'团体模式', desc:'<b>10~15 天</b>短局 · 初始资金 <b>6 万</b>',
+    {ico:'⚡', name:'团体模式', brief:'短局 10~15 天 · 6 万', desc:'<b>10~15 天</b>短局 · 初始资金 <b>6 万</b>',
      meta:['7 名成员','短局快节奏'],
      quick:[['10 天',()=>startGame(10, 60000, '团体', seedArg())],
             ['12 天',()=>startGame(12, 60000, '团体', seedArg())],
             ['15 天',()=>startGame(15, 60000, '团体', seedArg())],
             ['无尽',()=>startGame(Infinity, 60000, '无尽', seedArg())]],
      go:null, act:null},
-    {ico:'🎯', name:'单人特训', desc:'只管理 <b>1 人</b> · 每天 <b>3 个档期</b>',
+    {ico:'🎯', name:'单人特训', brief:'1 人 · 每天 3 档', desc:'只管理 <b>1 人</b> · 每天 <b>3 个档期</b>',
      meta:['专注单体养成'],
      quick:[['标准 30 天',()=>startSolo(30, 40000, '特训·标准', seedArg())],
             ['10 天',()=>startSolo(10, 30000, '特训·快速', seedArg())],
@@ -91,6 +95,14 @@ export function renderHome(){
      go:null, act:null}
   ];
   $('modeGrid').classList.add('mode-grid-3');
+  /* ══════════════════════════════════════════════════════════════
+     ⚠️ 这段 DOM 结构是所有 10 套皮肤共用的，**不能改**。
+     v1.7.1 曾为了晴空首页的光轨排版，把它改成
+     「mode-idx + mode-head(名称/副题) + mode-body(描述/meta/天数)」三层包裹，
+     结果：竹林 / 围炉 / 其余付费皮肤全部依赖 `.mode-card > .mode-name`
+     这类直接子选择器与平铺顺序，结构一变，整个首页全坏（围炉最严重）。
+     结论：新皮肤的排版权限只在它自己的 CSS 里，不许动这里。
+     ══════════════════════════════════════════════════════════════ */
   $('modeGrid').innerHTML = modes.map((m,i)=>`
     <div class="mode-card ${m.featured?'featured':''}" data-i="${i}">
       <div class="mode-ico">${m.ico}</div>
@@ -102,13 +114,9 @@ export function renderHome(){
     </div>`).join('');
 
   $('modeGrid').querySelectorAll('.mode-card').forEach((card,i)=>{
-    card.addEventListener('mousemove', e=>{
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX-r.left)+'px');
-      card.style.setProperty('--my', (e.clientY-r.top)+'px');
-    });
     if(modes[i].act) card.addEventListener('click', modes[i].act);
   });
+
   $('modeGrid').querySelectorAll('.qdbtn').forEach(b=>{
     b.onclick = e=>{
       e.stopPropagation();
@@ -246,9 +254,11 @@ export function startGame(days, coins, mode, seed){
   /* v1.2.2：外壳改为 #home / #game 双容器（视觉层），玩法数值不变 */
   const homeEl = $('home'); if(homeEl) homeEl.style.display = 'none';
   const gameEl = $('game'); if(gameEl) gameEl.style.display = 'block';
-  /* 进入游戏即收起首页的竹林舞台：它是 fixed 整屏插画，
-     留着会穿透面板，在数据区留下一片灰斑。 */
+  /* 进入游戏即收起首页的超级皮肤舞台：它们是 fixed 整屏插画，
+     留着会穿透面板，在数据区留下一片灰斑。
+     v1.7.0：竹林 .zh-on 与晴空 .hero-on 一并收起。 */
   { const zh = document.getElementById('zlinHero'); if(zh) zh.classList.remove('zh-on'); }
+  { const sk = document.getElementById('skyHero'); if(sk) sk.classList.remove('hero-on'); }
   $('settle').classList.remove('show');
   $('log').innerHTML='';
   addLog('🎉 欢迎成为时代少年团的经纪人！' ,'good');
