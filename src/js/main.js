@@ -25,6 +25,8 @@ import { initTheme, applySkin, onSkinApplied, openSkinShop } from './ui/skin.js'
 import { setDifficulty, renderHome, bindShell, backHome, backToHome } from './ui/home.js';
 import { initSparks, toast } from './ui/fx.js';
 import { initPaperStage } from './ui/paperstage.js';
+import { initSummerStage } from './ui/shengxia.js';
+import { markIntroDone, resetAllGates } from './ui/skin-gates.js';
 import { showTutorial, closeTutorial, tutNext, tutPrev } from './ui/tutorial.js';
 import { openGacha, openZlGacha, paintSkinAssets } from './game/gacha.js';
 import { HERO_IMG, HERO_BG, SKIN_IMG } from './data/assets.js';
@@ -62,7 +64,13 @@ paintSkinAssets('weilu');
 paintSkinAssets('skyland');
 paintSkinAssets('chunsheng');
 paintSkinAssets('paperstage');
+paintSkinAssets('shengxia');
+paintSkinAssets('qiufen');
 onSkinApplied((id) => paintSkinAssets(id));
+/* v1.10.2：入场遮罩层的生命周期。
+   皮肤切换时重新计时，播完即由 CSS 依据 data-intro-done 彻底 display:none。
+   不依赖动画终态 —— 春声的电平条曾因 fill-mode:both 停在亮态而残留在首页。 */
+onSkinApplied((id) => markIntroDone(id));
 /* 超级皮肤首页舞台：换肤到某套且正停在首页时挂上，换走或进游戏时摘掉。
    v1.8.0：竹林 / 晴空 / 春季共用同一套判定。 */
 const HERO_BY_SKIN = {
@@ -70,6 +78,8 @@ const HERO_BY_SKIN = {
   skyland:  { id:'skyHero', cls:'hero-on' },
   chunsheng:{ id:'chunHero', cls:'chun-on' },
   paperstage:{ id:'paperHero', cls:'paper-on' },
+  shengxia:{ id:'shengxiaHero', cls:'sx-on' },
+  qiufen:   { id:'qiufenHero', cls:'qf-on' },
 };
 function syncZlinStage(){
   const onHome = document.getElementById('home')?.style.display !== 'none';
@@ -97,6 +107,19 @@ function paintHeroScene(){
   if(psBackdrop && HERO_BG.paperstage) psBackdrop.style.backgroundImage = `url("${HERO_BG.paperstage}")`;
   const psFigure = document.getElementById('psFigure');
   if(psFigure && HERO_IMG.paperstage) psFigure.style.backgroundImage = `url("${HERO_IMG.paperstage}")`;
+  /* 夏季首页：整屏日光游乐园 + 走入园区的人物。
+     摩天轮、彩旗、日光晕走 STAGE_MAP（它们都是通用键），这里只补两张专属图。 */
+  const sxSky = document.getElementById('sxSky');
+  if(sxSky && HERO_BG.shengxia) sxSky.style.backgroundImage = `url("${HERO_BG.shengxia}")`;
+  const sxFigure = document.getElementById('sxFigure');
+  if(sxFigure && HERO_IMG.shengxia) sxFigure.style.backgroundImage = `url("${HERO_IMG.shengxia}")`;
+  /* 秋分首页：整屏斜阳钟表铺 + 工作台前的背影。
+     挂钟墙、齿轮、夜光晕、怀表链走 STAGE_MAP（都是通用键），
+     这里只补两张专属图。 */
+  const qfHall = document.getElementById('qfHall');
+  if(qfHall && HERO_BG.qiufen) qfHall.style.backgroundImage = `url("${HERO_BG.qiufen}")`;
+  const qfFigure = document.getElementById('qfFigure');
+  if(qfFigure && HERO_IMG.qiufen) qfFigure.style.backgroundImage = `url("${HERO_IMG.qiufen}")`;
   /* 游戏内：用抽卡横幅那张全景（bg_main）当整屏背景。
      首页是拱廊（走进去的空镜），游戏内是全景（退后一步看整个世界），
      两张图各管一段，语义上正好衔接。 */
@@ -113,6 +136,8 @@ if (gachaBtn) gachaBtn.onclick = openZlGacha;
 /* ══════════ 4. 启动（顺序与 v1.6.0 一致） ══════════ */
 initTheme();
 initPaperStage();
+initSummerStage();
+resetAllGates();
 setDifficulty('标准');
 renderHome();
 syncZlinStage();

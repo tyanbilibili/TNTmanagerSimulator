@@ -45,6 +45,20 @@ export const SKINS = [
      纸既是空间、也是界面与动效载体；craft 色调继承 0 条旧规则。 */
   { id:'paperstage', name:'纸上剧场', emoji:'🎭', price:0, tone:'craft', desc:'立体纸雕 · 折页成台', tag:'剧场限定', gachaOnly:true, super:true,
     pv:{ bg:'#E6D4B6', bg2:'#C7A77E', ink:'#2D2321', accent:'#9F3A32', accent2:'#255953', sub:'#77645A' } },
+  /* v1.10.0 盛夏环游：四季系列 · 夏。
+     不做「蓝天大海沙滩」的风景明信片，而是一座从午后运转到黄昏的日光游乐园。
+     视觉语法是「环线、弧线、放射线」，与水墨的风、雪夜的静、天穹的上升光区分开。
+     solar 为全新 tone，继承 0 条旧浅色规则。 */
+  { id:'shengxia', name:'盛夏环游', emoji:'🎡', price:0, tone:'solar', desc:'日光游园 · 环形动线', tag:'四季 · 夏', gachaOnly:true, super:true,
+    pv:{ bg:'#FFF4D6', bg2:'#F6E3B8', ink:'#15372F', accent:'#FF6A3D', accent2:'#16B8C4', sub:'#7C8A78' } },
+  /* v1.11.0 钟鸣秋分：四季系列 · 秋。
+     秋不做「落叶红黄」，而是秋分对时的钟表铺——把游戏本体的「时间管理」
+     （7 档位 / 7 天考核 / 30 天赛程）升华成机制母题。
+     明暗走亮调（斜阳室内），夜光绿双态：浅底用可读态 --accent，
+     暗区（珐琅钟面 / 卡池演出）用发光态 --qf-glow，黄铜金做结构色。
+     chrono 为全新 tone，继承 0 条旧浅色补丁，浅底可读性在 19-qiufen.css 显式补齐。 */
+  { id:'qiufen', name:'钟鸣秋分', emoji:'🕰️', price:0, tone:'chrono', desc:'斜阳钟表铺 · 夜光刻度', tag:'四季 · 秋', gachaOnly:true, super:true,
+    pv:{ bg:'#F5EBD9', bg2:'#EBDCBE', ink:'#2A211A', accent:'#3E7A2B', accent2:'#B08038', sub:'#8A7660' } },
 ];
 
 export const SKIN_BY_ID = SKINS.reduce((o,k)=>{ o[k.id]=k; return o; }, {});
