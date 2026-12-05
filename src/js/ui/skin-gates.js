@@ -28,6 +28,10 @@ const GATE_BY_SKIN = {
   shengxia:  { id: 'shengxiaGate', seconds: 2.45 },
   /* 秋分 · 钟鸣对时：整层 1.95s 起 0.5s 淡出，2.45s 全透。 */
   qiufen:    { id: 'qiufenGate',   seconds: 2.45 },
+  /* 构成 · 拼版：1.95s 起 0.55s 淡出，2.55s 全透。 */
+  poster:    { id: 'posterGate',   seconds: 2.55 },
+  /* 镜中残局 · 开局：1.12s 起黑场径向揭开 0.84s，网格/子 2.2s 淡尽，2.6s 全透。 */
+  mirror:    { id: 'mirrorGate',   seconds: 2.60 },
 };
 
 const armed = new WeakMap();

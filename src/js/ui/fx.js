@@ -13,6 +13,8 @@ import { createChunSparks } from './spark-chunsheng.js';
 import { createPaperSparks } from './spark-paperstage.js';
 import { createSummerSparks } from './spark-shengxia.js';
 import { createQfSparks } from './spark-qiufen.js';
+import { createPosterSparks } from './spark-poster.js';
+import { createMirrorSparks } from './spark-mirror.js';
 import { getParticleBudget, isSuperSkin } from './particle-budget.js';
 
 /* ================= 动画工具 ================= */
@@ -150,10 +152,12 @@ export function drawRadar(id, ratios){
   const root = document.documentElement;
   const skin = root.getAttribute('data-skin');
   const isInk = skin === 'zhulin';
+  const isMi = skin === 'mirror';
   const light = root.getAttribute('data-tone')==='light' || isInk;
-  const line = isInk ? 'rgba(23,27,29,.20)' : (light ? 'rgba(160,120,100,.20)' : 'rgba(255,255,255,.13)');
-  const lab  = isInk ? '#4C565A' : (light ? '#7C6871' : '#B6AACE');
-  const accent = isInk ? '#B23A2A' : (light ? '#F2786A' : '#FF4D9D');
+  /* 镜中残局：暗底玻璃——线用霜白、标签用冷灰蓝、面积图用残金（唯一暖色） */
+  const line = isInk ? 'rgba(23,27,29,.20)' : isMi ? 'rgba(232,237,242,.18)' : (light ? 'rgba(160,120,100,.20)' : 'rgba(255,255,255,.13)');
+  const lab  = isInk ? '#4C565A' : isMi ? '#8FA6BE' : (light ? '#7C6871' : '#B6AACE');
+  const accent = isInk ? '#B23A2A' : isMi ? '#C9A45C' : (light ? '#F2786A' : '#FF4D9D');
   const n = labels.length;
   ctx.clearRect(0,0,W,W);
   for(let g=1; g<=4; g++){
@@ -237,7 +241,7 @@ export function showRuin(title, sub, txt){
     <div class="settle-actions">
       <button class="btn primary" id="ruinHome">🔄 重新开始</button>
     </div>
-    <div class="vtag">时代少年团 · 经纪人模拟器 · v1.11.0</div>`;
+    <div class="vtag">时代少年团 · 经纪人模拟器 · v1.12.0</div>`;
   $('game').style.display = 'none';
   $('home').style.display = 'none';
   $('settle').classList.add('show');
@@ -343,6 +347,8 @@ export function initSparks(){
   let paper = null;
   let summer = null;
   let qf = null;
+  let poster = null;
+  let mirror = null;
   const TAU = Math.PI*2;
   const rnd = (a,b)=>a+Math.random()*(b-a);
 
@@ -358,6 +364,8 @@ export function initSparks(){
     if(chun) chun.reset();
     if(paper) paper.reset();
     if(qf) qf.reset();
+    if(poster) poster.reset();
+    if(mirror) mirror.reset();
   }
 
   /* ── 霓虹原逻辑 ── */
@@ -765,6 +773,16 @@ export function initSparks(){
          铜屑下落、对时脉冲齐闪、摆锤弧光跟随 9s 摆动周期。 */
       if(!qf) qf = createQfSparks(ctx, () => ({ W, H }));
       qf.frame();
+    } else if(skin === 'poster'){
+      /* 构成的运动语法是「一切沿斜线运动」：墨粉尘斜漂、色屑翻面斜落、
+         网点闪逐列亮起、换版色块从画外整块滑入。 */
+      if(!poster) poster = createPosterSparks(ctx, () => ({ W, H }));
+      poster.frame();
+    } else if(skin === 'mirror'){
+      /* 镜中残局的运动语法是「静中之动」：碎光尘缓升、棋子落定轻震、
+         反光斜掠、倒影涟漪偶起——棋局的克制，没有大开大合。 */
+      if(!mirror) mirror = createMirrorSparks(ctx, () => ({ W, H }));
+      mirror.frame();
     } else {
       /* ── 原霓虹粒子（行为完全不变） ── */
       /* 竹林幽语有独立的水墨分支，走不到这里；但 tone=ink 不属于 dark，

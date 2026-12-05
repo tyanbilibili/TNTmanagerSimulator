@@ -59,6 +59,20 @@ export const SKINS = [
      chrono 为全新 tone，继承 0 条旧浅色补丁，浅底可读性在 19-qiufen.css 显式补齐。 */
   { id:'qiufen', name:'钟鸣秋分', emoji:'🕰️', price:0, tone:'chrono', desc:'斜阳钟表铺 · 夜光刻度', tag:'四季 · 秋', gachaOnly:true, super:true,
     pv:{ bg:'#F5EBD9', bg2:'#EBDCBE', ink:'#2A211A', accent:'#3E7A2B', accent2:'#B08038', sub:'#8A7660' } },
+  /* v1.12.0 构成宣言：非季节「构成限定」，首个「平面型」超级皮肤。
+     不是空间而是一张会动的构成主义招贴：浅纸底 + 炭黑粗框 + 三原色纪律，
+     全 0 圆角 + 28° 斜切，动势是滑移 / 旋转对位 / 斜切 / 换版，与七套空间型全拉开。
+     五角色分工：红=点睛 --accent，蓝=结构 --accent-2，黄=高亮 --gold，
+     黑=文字 --ink，纸=底 --bg。tone 使用全新的 print，继承 0 条旧浅色补丁。 */
+  { id:'poster', name:'构成宣言', emoji:'🧩', price:0, tone:'print', desc:'三原色纪律 · 斜切栅格', tag:'构成限定', gachaOnly:true, super:true,
+    pv:{ bg:'#F4F1EA', bg2:'#E9E4D8', ink:'#17171A', accent:'#E23127', accent2:'#1F4FD8', sub:'#6B675E' } },
+  /* v1.13.0 镜中残局：非季节「镜面限定」，首个「棋局意象」超级皮肤。
+     悬浮透明棋盘 + 倒影里还有另一局棋；排档=落子、选项=落子钮。
+     隐喻做气质不做规则：纯视觉层、零机制改动，不要求玩家懂围棋。
+     四色：曜黑 --bg / 玻璃青灰 --surface / 霜白 --ink / 残金 --accent（唯一暖色）。
+     tone 使用全新的 glass，继承 0 条旧补丁，浅底可读性在 21-mirror.css 显式补齐。 */
+  { id:'mirror', name:'镜中残局', emoji:'🪞', price:0, tone:'glass', desc:'玻璃棋局 · 倒影残局', tag:'镜面限定', gachaOnly:true, super:true,
+    pv:{ bg:'#0B0D10', bg2:'#151A20', ink:'#E8EDF2', accent:'#C9A45C', accent2:'#8FA6BE', sub:'#5E6873' } },
 ];
 
 export const SKIN_BY_ID = SKINS.reduce((o,k)=>{ o[k.id]=k; return o; }, {});
